@@ -10,7 +10,7 @@
 
 namespace AppserverIo\Jwt\Security;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Psr\Security\PrincipalInterface;
 use AppserverIo\Appserver\ServletEngine\Security\GenericPrincipal;
@@ -76,7 +76,7 @@ class JwtPrincipalDecorator implements PrincipalInterface, \JsonSerializable
     /**
      * Return's the principals name as String.
      *
-     * @return \AppserverIo\Lang\String The principal's name
+     * @return \AppserverIo\Lang\Strng The principal's name
      */
     public function getName()
     {
@@ -86,7 +86,7 @@ class JwtPrincipalDecorator implements PrincipalInterface, \JsonSerializable
     /**
      * Return's the principal's username.
      *
-     * @return \AppserverIo\Lang\String The username
+     * @return \AppserverIo\Lang\Strng The username
      */
     public function getUsername()
     {
@@ -96,7 +96,7 @@ class JwtPrincipalDecorator implements PrincipalInterface, \JsonSerializable
     /**
      * Return's the principal's password.
      *
-     * @return \AppserverIo\Lang\String The password
+     * @return \AppserverIo\Lang\Strng The password
      */
     public function getPassword()
     {
@@ -140,6 +140,7 @@ class JwtPrincipalDecorator implements PrincipalInterface, \JsonSerializable
      * @link http://php.net/JsonSerializable
      * @link http://php.net/manual/en/jsonserializable.jsonserialize.php
      */
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
 
@@ -159,26 +160,30 @@ class JwtPrincipalDecorator implements PrincipalInterface, \JsonSerializable
 
     /**
      * Initializes and returns a new instance with the data
-     * of the passed claim which is a \stdClass instance.
+     * of the passed claim which is a \stdClass instance or an
+     * array, because lcobucci/jwt returns arrays since version 4.
      *
-     * @param \stdClass $stdClass The \stdClass with the data to initialize the principal with
+     * @param \stdClass|array $stdClass The \stdClass or array with the data to initialize the principal with
      *
      * @return \TechDivision\Project\Jwt\Security\JwtPrincipalDecorator The initialized decorator instance
      */
-    public static function fromClaim(\stdClass $stdClass)
+    public static function fromClaim(\stdClass|array $stdClass)
     {
 
+        // convert the claim to an object, if an array has been passed
+        $stdClass = (object) $stdClass;
+
         // initialize the username
-        $username = new String($stdClass->username);
+        $username = new Strng($stdClass->username);
 
         // initialize the roles
         $roles = new ArrayList();
         foreach ($stdClass->roles as $role) {
-            $roles->add(new String($role));
+            $roles->add(new Strng($role));
         }
 
         // initialize the username
-        $username = new String($stdClass->username);
+        $username = new Strng($stdClass->username);
 
         $userPrincipal = new SsoPrincipal($username);
         $userPrincipal->fromArray(array('mail' => $stdClass->mail));

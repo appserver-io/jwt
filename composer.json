@@ -8,12 +8,10 @@
         }
     ],
     "require": {
-        "appserver-io/phar": "~1.0",
-        "appserver-io/ldap": "3.0.*",
-        "lcobucci/jwt": "^3.4"
-    },
-    "require-dev": {
-        "appserver-io/build": "~2.0"
+        "php": ">=8.2",
+        "appserver-io/phar": "^2.0",
+        "appserver-io/ldap": "^4.0",
+        "lcobucci/jwt": "^5.6.2"
     },
     "autoload": {
         "psr-4": { "AppserverIo\\Jwt\\" : "src/" }
