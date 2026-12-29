@@ -54,7 +54,7 @@ class SsoPrincipal extends SimplePrincipal implements \JsonSerializable
     {
 
         // try to extract the name of the extended attribute from the method
-        $propertyName = strtolower(str_replace(array('is', 'has', 'get'), null, $name));
+        $propertyName = strtolower(str_replace(array('is', 'has', 'get'), '', $name));
 
         // try to load the attribute with the extracted name
         return $this->getAttribute($propertyName);
@@ -83,6 +83,7 @@ class SsoPrincipal extends SimplePrincipal implements \JsonSerializable
      * @link http://php.net/JsonSerializable
      * @link http://php.net/manual/en/jsonserializable.jsonserialize.php
      */
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return $this->attributes;
